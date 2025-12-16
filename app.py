@@ -29,7 +29,18 @@ st.markdown("""
     /* 隱藏 Streamlit 默認元素 */
     #MainMenu {visibility: hidden;}
     footer {visibility: hidden;}
-    header {visibility: hidden;}
+    /* 保留 header 但簡化顯示，確保側邊欄切換按鈕可用 */
+    header {visibility: visible;}
+    /* 簡化 header 樣式，保持簡潔 */
+    header [data-testid="stHeader"] {
+        background: transparent;
+        padding: 0.5rem 1rem;
+    }
+    /* 確保側邊欄切換按鈕清晰可見 */
+    [data-testid="stHeaderToolbar"] button {
+        visibility: visible !important;
+        opacity: 1 !important;
+    }
     
     /* 全局樣式重置 */
     * {
